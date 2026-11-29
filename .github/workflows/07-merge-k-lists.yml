@@ -1,0 +1,27 @@
+name: Task 7 - Merge k sorted lists
+
+on:
+  push:
+    paths:
+      - 'src/07-merge-k-lists.js'
+      - 'tests/07-merge-k-lists.test.js'
+      - 'src/utils/**'
+      - 'src/01-merge-two-lists.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/07-merge-k-lists.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/07-merge-k-lists.test.js
