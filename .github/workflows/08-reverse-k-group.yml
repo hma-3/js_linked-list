@@ -1,0 +1,26 @@
+name: Task 8 - Reverse nodes in k-group
+
+on:
+  push:
+    paths:
+      - 'src/08-reverse-k-group.js'
+      - 'tests/08-reverse-k-group.test.js'
+      - 'src/utils/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/08-reverse-k-group.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/08-reverse-k-group.test.js
