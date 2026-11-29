@@ -1,0 +1,26 @@
+name: Task 6 - Double a number
+
+on:
+  push:
+    paths:
+      - 'src/06-double-it.js'
+      - 'tests/06-double-it.test.js'
+      - 'src/utils/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/06-double-it.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/06-double-it.test.js
