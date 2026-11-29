@@ -1,0 +1,14 @@
+{
+  "name": "js_linked-list",
+  "version": "1.0.0",
+  "description": "Linked list tasks solved in JavaScript.",
+  "private": true,
+  "scripts": {
+    "test": "jest"
+  },
+  "author": "Mariia Hula",
+  "type": "commonjs",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
