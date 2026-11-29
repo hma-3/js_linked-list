@@ -1,0 +1,26 @@
+name: Task 5 - Delete node
+
+on:
+  push:
+    paths:
+      - 'src/05-delete-node.js'
+      - 'tests/05-delete-node.test.js'
+      - 'src/utils/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/05-delete-node.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/05-delete-node.test.js
