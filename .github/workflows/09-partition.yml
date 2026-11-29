@@ -1,0 +1,26 @@
+name: Task 9 - Partition list
+
+on:
+  push:
+    paths:
+      - 'src/09-partition.js'
+      - 'tests/09-partition.test.js'
+      - 'src/utils/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/09-partition.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/09-partition.test.js
